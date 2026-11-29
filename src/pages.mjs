@@ -156,7 +156,11 @@ export function pages(h) {
     const open = v.href ? `<a class="venture-row" href="${esc(v.href)}"${external ? ' rel="noopener"' : ''}>` : '<div class="venture-row">';
     return `<li>${open}<span class="t"><span class="venture-name">${icon(symbol, 20)}${esc(v.name)}</span><span class="small venture-kind">${esc(v.kind)}</span></span><span class="d">${esc(v.body)}</span><span class="s">${esc(v.status)}</span>${v.href ? (external ? EXT : ARROW) + '</a>' : '<span aria-hidden="true"></span></div>'}</li>`;
   }).join('')}</ul>
-</div></section>`
+</div></section>
+<section class="section wrap" aria-labelledby="venture-product-evidence">
+  <div class="section-head"><div><p class="small">Product evidence</p><h2 id="venture-product-evidence" class="section-title">Aura, in development.</h2></div><p>Existing product UI captured from a local development build, not a launched service.</p></div>
+  <figure class="shot"><div class="shot-frame shot-frame--dark"><img src="/img/aura/composer.webp" width="1640" height="320" alt="Aura message composer with text input, mode switch and model status." loading="lazy" decoding="async"></div><figcaption>Aura’s composer, captured from a development build. <a href="/lab/">Explore the design study</a>.</figcaption></figure>
+</section>`
   });
 
   // ---------------- Impact ----------------
