@@ -21,11 +21,12 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: '/work/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-  { href: '/lab/', label: 'Lab' },
-  { href: '/writing/', label: 'Writing' },
-  { href: '/resume/', label: 'Résumé' }
+  { href: '/work/', label: 'Work', icon: 'briefcase-business' },
+  { href: '/ventures/', label: 'Ventures', icon: 'layers' },
+  { href: '/lab/', label: 'Lab', icon: 'flask-conical' },
+  { href: '/writing/', label: 'Writing', icon: 'book-open' },
+  { href: '/about/', label: 'About', icon: 'user-round' },
+  { href: '/resume/', label: 'Résumé', icon: 'file-text' }
 ];
 
 export const EVIDENCE = {
@@ -425,7 +426,10 @@ export const VENTURES = [
   { name: 'Reveta', kind: 'Venture ecosystem', status: 'Exploration', body: 'The challenge is turning ambitious technology ideas into focused, usable products. My role spans strategy, UX direction and implementation planning. The learning so far: validate each proposition before expanding the platform.', href: 'https://reveta.org' },
   { name: 'X-hunt', kind: 'Community contribution network', status: 'Live pilot', body: 'People struggle to find meaningful ways to contribute; organisations struggle to mobilise skills. I co-founded it and lead research, product and design.', href: '/work/x-hunt/' },
   { name: 'Aura', kind: 'Evidence-led workspace', status: 'In development', body: 'AI interfaces become cluttered when tools, conversations and outputs compete for attention. Aura explores keeping research, decision records and next actions in one coherent space. Some advanced capabilities remain plans, not connected functionality.' },
-  { name: 'Landmark AI', kind: 'Property trust and verification', status: 'Exploration', body: 'Fragmented evidence makes property decisions hard to trust. The design opportunity is distinguishing verified evidence from unverified claims. I have contributed concept and experience architecture.' },
+  { name: 'Venus', kind: 'Decision intelligence', status: 'In development', body: 'Explores evidence-led capacity and priority decisions, comparing alternatives while keeping approval with people.' },
+  { name: 'DataFoundry', kind: 'Data infrastructure', status: 'Concept', body: 'A proposed foundation for connecting and structuring evidence across the ecosystem.' },
+  { name: 'Atlas Forge', kind: 'Spatial systems', status: 'Concept', body: 'Explores spatial interaction and immersive ways to understand complex systems.' },
+  { name: 'Landmark AI', kind: 'Asset classification and management', status: 'Exploration', body: 'Fragmented asset records make classification, verification and management difficult. The design opportunity is to connect asset information with traceable evidence and distinguish verified facts from unverified claims. I have contributed concept and experience architecture.' },
   { name: 'Navigator X', kind: 'Evidence-led product workflow', status: 'Concept', body: 'Teams create polished artefacts without preserving the reasoning behind them. This explores research-connected workflows for more traceable decisions.' },
   { name: 'OASIX', kind: 'Immersive XR storytelling', status: 'Concept', body: 'Environments as part of a narrative rather than passive backdrops. The key tension is immersion versus clarity and accessibility.' }
 ];
