@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { icon } from './icons.mjs';
 // Secondary pages. Helpers are injected by scripts/build.mjs to avoid a circular import.
 export function pages(h) {
   const { page, esc, ev, ARROW, EXT, extLink, SITE, VENTURES, WRITING, FLAGSHIPS, DEX, dexCover, pic } = h;
@@ -141,15 +142,20 @@ export function pages(h) {
   // ---------------- Ventures ----------------
   add('/ventures/', {
     title: 'Ventures',
-    description: 'Independent products by Melvin Jayson Ogbalu, with honest status labels: X-hunt, Reveta, Aura, Landmark AI and more.',
+    description: 'Independent products and research directions by Melvin Jayson Ogbalu: Reveta, X-hunt, Aura, Venus, Landmark AI, DataFoundry and Atlas Forge.',
     body: `
 <section class="hero wrap">
   <p class="eyebrow">Ventures</p>
   <h1>Products of <span class="serif">my own.</span></h1>
-  <p class="lead">Building my own products means deciding what is worth building, writing the requirements, making trade-offs and testing whether anyone needs the result. Each is a work in progress, shown with where it stands today.</p>
+  <p class="lead">Reveta connects my independent work in human-centred AI, decision intelligence, data, spatial systems and community participation. Each initiative has a distinct problem and maturity; concepts are not presented as shipped products.</p>
 </section>
 <section class="section section--flush"><div class="wrap">
-  <ul class="compact">${VENTURES.map((v) => `<li>${v.href ? `<a href="${esc(v.href)}"${v.href.startsWith('http') ? ' rel="noopener"' : ''}>` : '<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(120px,.6fr) 24px;gap:24px;padding:24px 0">'}<span class="t">${esc(v.name)}<span class="small" style="display:block;font-weight:400">${esc(v.kind)}</span></span><span class="d">${esc(v.body)}</span><span class="s">${esc(v.status)}</span>${v.href ? (v.href.startsWith('http') ? EXT : ARROW) + '</a>' : '<span></span></div>'}</li>`).join('')}</ul>
+  <ul class="compact venture-list">${VENTURES.map((v) => {
+    const symbol = ({ 'Reveta': 'layers', 'X-hunt': 'users', 'Aura': 'search', 'Venus': 'target', 'DataFoundry': 'layers', 'Atlas Forge': 'flask-conical', 'Landmark AI': 'briefcase-business', 'Navigator X': 'compass', 'OASIX': 'flask-conical' })[v.name] || 'layers';
+    const external = v.href && v.href.startsWith('http');
+    const open = v.href ? `<a class="venture-row" href="${esc(v.href)}"${external ? ' rel="noopener"' : ''}>` : '<div class="venture-row">';
+    return `<li>${open}<span class="t"><span class="venture-name">${icon(symbol, 20)}${esc(v.name)}</span><span class="small venture-kind">${esc(v.kind)}</span></span><span class="d">${esc(v.body)}</span><span class="s">${esc(v.status)}</span>${v.href ? (external ? EXT : ARROW) + '</a>' : '<span aria-hidden="true"></span></div>'}</li>`;
+  }).join('')}</ul>
 </div></section>`
   });
 
@@ -215,7 +221,7 @@ export function pages(h) {
       <p class="eyebrow">Contact</p>
       <h1>Start with the <span class="serif">real</span> question.</h1>
       <p class="lead">Recruiting for a senior product design or human–AI role, or working on something difficult? Email is fastest. I read every message and reply directly.</p>
-      <div class="btn-row"><a class="btn" href="mailto:${SITE.email}">${SITE.email} ${ARROW}</a><a class="btn btn--ghost" href="${SITE.linkedin}" rel="noopener">LinkedIn ${EXT}</a><a class="btn btn--ghost" href="/resume/">Résumé</a></div>
+      <div class="btn-row"><a class="btn" href="mailto:${SITE.email}">${SITE.email} ${icon('mail')}</a><a class="btn btn--ghost" href="${SITE.linkedin}" rel="noopener">LinkedIn ${EXT}</a><a class="btn btn--ghost" href="/resume/">Résumé</a></div>
     </div>
     <div class="span-5 start-8">
       <form class="form" data-contact-form method="post" action="/api/contact">
