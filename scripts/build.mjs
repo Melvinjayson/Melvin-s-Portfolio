@@ -159,14 +159,17 @@ export const dexCover = (eager = false, sizes = '100vw') => pic(DEX.base, DEX.w,
 // Organisations, grouped by relationship and set in type. An approved SVG at
 // src/static/img/clients/<slug>.svg replaces a name (greyscale, optically sized via --logo-h).
 const ORG_GROUPS = [
-  ['Employers', [['accenture-song', 'Accenture Song'], ['fidelity-bank', 'Fidelity Bank'], ['rivet-inlaks', 'Rivet Software / Inlaks'], ['gtbank', 'GTBank (early career)']]],
+  ['Employers', [['accenture-song', 'Accenture Song (Accenture mark)'], ['fidelity-bank', 'Fidelity Bank'], ['rivet-inlaks', 'Rivet Software / Inlaks'], ['gtbank', 'GTBank (early career)']]],
   ['Client engagements through Accenture Song', [['youtube', 'YouTube'], ['viiv-healthcare', 'ViiV Healthcare'], ['mater-private', 'Mater Private'], ['aicpa-cima', 'AICPA & CIMA'], ['kerry-group', 'Kerry Group']]],
   ['Proposal work — not delivered engagements', [['justice-services', 'Department of Justice (Ireland) · RFP'], ['defence', 'Defence-related proposal · restricted']]],
   ['Ventures', [['x-hunt', 'X-hunt'], ['reveta', 'Reveta']]]
 ];
-// Verified publisher-hosted assets; preview only. Local approved assets take precedence.
+// Publisher-hosted assets and attributed Wikimedia brand files for review. Local approved assets take precedence.
 // A visible name survives image/network failure. Restricted state and defence marks are intentionally absent.
 const REVIEW_MARKS = {
+  'accenture-song': 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg',
+  'gtbank': 'https://upload.wikimedia.org/wikipedia/commons/1/14/GTBank_logo.svg',
+  'youtube': 'https://upload.wikimedia.org/wikipedia/commons/2/20/YouTube_2024.svg',
   'fidelity-bank': 'https://www.fidelitybank.ng/wp-content/uploads/2020/07/Fidelity_Bank_Plc_Main_Logo.svg',
   'mater-private': 'https://www.materprivate.ie/ResourcePackages/MaterPrivate/Theme/css/imgs/mater-logo.svg',
   'kerry-group': 'https://www.kerry.com/content/dam/kerry/en/images/expFragments/header/Kerry-Logo-1.png',
