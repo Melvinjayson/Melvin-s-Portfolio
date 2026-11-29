@@ -10,6 +10,7 @@ import { SITE, NAV, EVIDENCE, FLAGSHIPS, SUPPORTING, EXPERIENCE, INDEPENDENT, WR
 import { diagrams } from '../src/diagrams.mjs';
 import { pages as extraPages } from '../src/pages.mjs';
 import { icon, ICONS } from '../src/icons.mjs';
+import { xhuntProductPreview } from '../src/product-preview.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dist');
@@ -169,6 +170,8 @@ const REVIEW_MARKS = {
   'fidelity-bank': 'https://www.fidelitybank.ng/wp-content/uploads/2020/07/Fidelity_Bank_Plc_Main_Logo.svg',
   'mater-private': 'https://www.materprivate.ie/ResourcePackages/MaterPrivate/Theme/css/imgs/mater-logo.svg',
   'kerry-group': 'https://www.kerry.com/content/dam/kerry/en/images/expFragments/header/Kerry-Logo-1.png',
+  'viiv-healthcare': 'https://viivhealthcare.com/content/dam/cf-viiv/viivhealthcare/en_GB/logo/logo-viiv-healthcare-red.svg',
+  'aicpa-cima': 'https://www.aicpa-cima.com/static/media/aicpa-cima-logo.2028af8b.svg',
   'reveta': 'https://reveta.org/reveta-logo.svg'
 };
 const orgMark = ([slug, name]) => {
@@ -325,6 +328,8 @@ function flagship(f, i) {
     <header class="gallery-head"><h2 id="ui-${f.slug}">What a person actually sees.</h2><p class="small">${esc(f.galleryNote)}</p></header>
     <div class="gallery-grid">${f.gallery.map((g, k) => `<figure class="shot shot--${[5, 7, 12, 7, 5][k] || 12}"><div class="shot-frame">${themed(g.src, g.w, g.h, g.alt)}</div><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>
   </section>` : ''}
+
+  ${f.slug === 'x-hunt' ? xhuntProductPreview(icon) : ''}
 
   ${more.map(chapter).join('')}
 
