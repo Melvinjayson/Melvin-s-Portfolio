@@ -128,8 +128,8 @@ const stageArt = (f, eager = false) => {
   if (f.art === 'product' && f.gallery) {
     const g = Object.fromEntries(f.gallery.map((x) => [x.src.split('/').pop(), x]));
     return `<div class="collage">
-      <div class="collage-main">${themed(g.brief.src, g.brief.w, g.brief.h, '', eager)}</div>
-      <div class="collage-side">${themed(g.step1.src, g.step1.w, g.step1.h, '', false)}</div>
+      <div class="collage-main">${themed(g.find.src, g.find.w, g.find.h, '', eager)}</div>
+      <div class="collage-side">${themed(g.brief.src, g.brief.w, g.brief.h, '', false)}</div>
       <div class="collage-low">${themed(g.ledger.src, g.ledger.w, g.ledger.h, '', false)}</div>
     </div>`;
   }
@@ -158,14 +158,27 @@ export const dexCover = (eager = false, sizes = '100vw') => pic(DEX.base, DEX.w,
 // Organisations, grouped by relationship and set in type. An approved SVG at
 // src/static/img/clients/<slug>.svg replaces a name (greyscale, optically sized via --logo-h).
 const ORG_GROUPS = [
-  ['Employers', [['accenture-song', 'Accenture Song'], ['fidelity-bank', 'Fidelity Bank']]],
+  ['Employers', [['accenture-song', 'Accenture Song'], ['fidelity-bank', 'Fidelity Bank'], ['rivet-inlaks', 'Rivet Software / Inlaks'], ['gtbank', 'GTBank (early career)']]],
   ['Client engagements through Accenture Song', [['youtube', 'YouTube'], ['viiv-healthcare', 'ViiV Healthcare'], ['mater-private', 'Mater Private'], ['aicpa-cima', 'AICPA & CIMA'], ['kerry-group', 'Kerry Group']]],
+  ['Proposal work — not delivered engagements', [['justice-services', 'Department of Justice (Ireland) · RFP'], ['defence', 'Defence-related proposal · restricted']]],
   ['Ventures', [['x-hunt', 'X-hunt'], ['reveta', 'Reveta']]]
 ];
-const orgMark = ([slug, name]) => existsSync(new URL(`../src/static/img/clients/${slug}.svg`, import.meta.url))
-  ? `<li><img src="/img/clients/${slug}.svg" alt="${esc(name)}" loading="lazy"></li>` : `<li>${esc(name)}</li>`;
+// Verified publisher-hosted assets; preview only. Local approved assets take precedence.
+// A visible name survives image/network failure. Restricted state and defence marks are intentionally absent.
+const REVIEW_MARKS = {
+  'fidelity-bank': 'https://www.fidelitybank.ng/wp-content/uploads/2020/07/Fidelity_Bank_Plc_Main_Logo.svg',
+  'mater-private': 'https://www.materprivate.ie/ResourcePackages/MaterPrivate/Theme/css/imgs/mater-logo.svg',
+  'kerry-group': 'https://www.kerry.com/content/dam/kerry/en/images/expFragments/header/Kerry-Logo-1.png',
+  'reveta': 'https://reveta.org/reveta-logo.svg'
+};
+const orgMark = ([slug, name]) => {
+  const local = existsSync(new URL(`../src/static/img/clients/${slug}.svg`, import.meta.url));
+  const src = local ? `/img/clients/${slug}.svg` : REVIEW_MARKS[slug];
+  return `<li class="org-brand">${src ? `<span class="org-brand-image"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` : ''}<span>${esc(name)}</span></li>`;
+};
 const orgsBlock = () => `<section class="orgs wrap" aria-labelledby="orgs-title">
-  <h2 id="orgs-title" class="visually-hidden">Organisations</h2>
+  <h2 id="orgs-title" class="section-title">Organisations &amp; engagements</h2>
+  <p class="small org-disclaimer">Employment, consulting, proposal work and independent ventures are distinct relationships. Marks identify organisations; they do not imply endorsement.</p>
   <div class="org-groups">${ORG_GROUPS.map(([g, list]) => `<div class="org-group"><p class="org-kind">${esc(g)}</p><ul class="org-list">${list.map(orgMark).join('')}</ul></div>`).join('')}</div>
 </section>`;
 
