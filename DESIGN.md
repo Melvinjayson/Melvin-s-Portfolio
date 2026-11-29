@@ -54,7 +54,7 @@ The order is: cover → lede and facts → in short → first chapter → **pull
 - **Diagrams** are labelled as drawn for the portfolio.
 - **The Dexterity cover** (`src/static/img/lab/dexterity-concept-{800,1440}.{avif,webp}`, social preview `dexterity-og.jpg`) is an AI-generated concept image. Wherever it appears — homepage Lab band, Lab page, study page and social preview — it carries the caption "AI-generated concept visualisation — not a photograph of a physical robot or a screenshot of the prototype." The interactive Three.js prototype stays a separate experience at `/lab/dexterity-lab/`.
 - **Photography** (About: Innovation Academy, UCD; the book in a drawer on Home, About and Writing) is served as AVIF/WebP at two widths through the `pic()` helper.
-- **Organisations:** grouped by relationship — *Employers* (Accenture Song, Fidelity Bank), *Client engagements through Accenture Song* (YouTube, ViiV Healthcare, Mater Private, AICPA & CIMA, Kerry Group) and *Ventures* (X-hunt, Reveta). Names are set in Geist 540. An official logo replaces a name only when its SVG is supplied at `src/static/img/clients/<slug>.svg` with permission. Logos are shown in greyscale (inverted in dark), at a 24px base height tuned per mark with `--logo-h`. Excluded: proposal-only work (Department of Justice RFP, defence proposal), engagements not documented in the repository (Electric Ireland, ESB) until confirmed, and favicons or AI-made marks of any kind.
+- **Organisations:** grouped by employment, consulting, proposal and venture relationships. Real publisher or attributed brand assets appear unmodified on a white mat in both themes, with a visible text name that survives loading failure. Third-party references are for review, not a statement of usage permission; obtain any required approvals and vendor approved assets locally before production promotion. See `docs/portfolio-asset-review.md`. Restricted NATO and Garda marks and the Irish State harp are not displayed pending permissions; proposal work is explicitly identified as such. No artificial client marks, favicons or endorsement claims.
 
 ### 1.6 The Lab
 
@@ -149,7 +149,7 @@ The spring curves were generated from the closed-form spring response (criticall
 
 ## 7. Image system
 
-- **Product screenshots are real renders.** X-hunt images are rendered from the product's own landing-page components and theme tokens, using the fictional people and data the product itself uses. Aura's composer is a capture from a local development build. Each caption says which.
+- **Product screenshots are real renders.** X-hunt images are rendered from the product's own landing-page components and theme tokens, using the fictional people and data the product itself uses. Aura's composer is a capture from a local development build. Each caption says which. The additional X-hunt portfolio workflow illustration is static HTML, labelled as a reconstruction based on the design contract with fictional data; it is not represented as a product screenshot.
 - **Light and dark pairs.** Each screenshot ships as `name-light.webp` and `name-dark.webp`. Both are in the markup; the inactive one is `display:none`, so it is neither fetched (lazy loading) nor announced.
 - **Frames.** Screenshots sit on a `--surface` mat inside a 12px-radius frame. That separates the product's UI from the portfolio's UI.
 - **Alt text** describes what the screen shows and says, not the file.
