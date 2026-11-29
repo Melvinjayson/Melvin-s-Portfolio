@@ -1,6 +1,6 @@
 # DESIGN.md — Melvin Jayson portfolio
 
-The working reference for how this site looks, moves and behaves. Tokens live in `src/static/css/site.css`; colour, type and layout rationale are in `docs/design-system.md`. This file is canonical for **creative direction, art direction, motion, interaction and imagery**. Last updated 24 November 2026.
+The working reference for how this site looks, moves and behaves. Tokens live in `src/static/css/site.css`; colour, type and layout rationale are in `docs/design-system.md`. This file is canonical for **creative direction, art direction, motion, interaction and imagery**. Last updated 29 November 2026 (impact and iconography review branch).
 
 ## 1. Creative direction
 
@@ -62,7 +62,7 @@ The Lab is an independent practice where design, research and engineering meet. 
 
 ### 1.7 Icons, components and the footer
 
-- **Icons:** Lucide only (`src/icons.mjs`, ISC licence in `src/LICENSE-lucide.txt`), drawn through `icon(name, size)`. Every icon uses stroke 1.75, round caps and joins, `currentColor` and `aria-hidden`. Sizes are 16px inline with text and 20px for controls; the large "next case" arrow is 40px at stroke 1.25. The set in use: arrow-right (internal links), arrow-up-right (external links), arrow-left (back), sun/moon (theme), play/pause (prototype), download and mail (résumé). The hamburger is two animated lines, not an icon. No emoji or Unicode arrows are used as interface icons.
+- **Icons:** Lucide only (`src/icons.mjs`, ISC licence in `src/LICENSE-lucide.txt`), drawn through `icon(name, size)`. Every icon uses stroke 1.75, round caps and joins, `currentColor` and `aria-hidden`. Sizes are 16px inline with text and 20px for controls; the large "next case" arrow is 40px at stroke 1.25. The set in use: arrow-right (internal links), arrow-up-right (external links), arrow-left (back), sun/moon (theme), play/pause (prototype), download and mail (résumé). Semantic icons use the same registry: briefcase-business (work), layers (ventures), flask-conical (lab), book-open (writing), user-round (about/ownership), file-text (résumé), target (problem), compass (strategy), search (research), code (creative technology), users (mentorship), circle-check (validation), chart-no-axes-column (outcomes) and map-pin (location). Navigation is text-only on desktop and icon-plus-label in the compact menu. Category icons are 24px; venture icons are 20px. Icons never replace labels or represent client logos. Unknown names fail the build. The hamburger is two animated lines, not an icon. No emoji or Unicode arrows are used as interface icons.
 - **Buttons:** two variants, `.btn` (filled ink) and `.btn--ghost` (outlined), both pill-shaped and 48px tall. The press state is `scale(.97)`. A trailing icon nudges 3px on hover on pointer devices only.
 - **Links:** an underline offset of .22em. Arrow links use `.arrow-link`.
 - **Dividers:** a single 1px `--line` rule, used to separate groups, never as boxes around content.
