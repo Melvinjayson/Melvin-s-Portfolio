@@ -61,13 +61,13 @@ ${ld}
 }
 
 function header(path) {
-  const links = NAV.map((n) => `<a href="${n.href}"${path.startsWith(n.href) ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
+  const links = NAV.map((n) => `<a href="${n.href}"${path.startsWith(n.href) ? ' aria-current="page"' : ''}>${icon(n.icon, 20, 'nav-icon')}<span>${n.label}</span></a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">${MARK}<span>Mēlvin Jayson</span><span class="visually-hidden"> Ogbalu — home</span></a>
     <div class="header-tools">
-      <nav class="nav" id="site-nav" aria-label="Primary">${links}<a class="nav-cta" href="/contact/"${path.startsWith('/contact/') ? ' aria-current="page"' : ''}>Contact</a></nav>
+      <nav class="nav" id="site-nav" aria-label="Primary">${links}<a class="nav-cta" href="/contact/"${path.startsWith('/contact/') ? ' aria-current="page"' : ''}>${icon('mail', 20, 'nav-icon')}<span>Contact</span></a></nav>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">${MOON}${SUN}</button>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
     </div>
@@ -82,7 +82,7 @@ function footer({ cta = true } = {}) {
       <p class="kicker">Hiring, or working on something hard?</p>
       <h2>Let’s talk about the <span class="serif">problem</span> you’re trying to solve.</h2>
       <div class="btn-row">
-        <a class="btn" href="mailto:${SITE.email}">${SITE.email} ${ARROW}</a>
+        <a class="btn" href="mailto:${SITE.email}">${SITE.email} ${icon('mail')}</a>
         <a class="btn btn--ghost" href="/resume/">Résumé ${ARROW}</a>
         <a class="btn btn--ghost" href="${SITE.linkedin}" rel="noopener">LinkedIn ${EXT}</a>
       </div>
@@ -187,16 +187,17 @@ function home() {
   <p class="kicker">${esc(SITE.name)} — product designer, Dublin</p>
   <h1 id="hero-title" class="display">I design complex systems people can <span class="serif">understand</span> and trust.</h1>
   <div class="hero-foot">
-    <p class="lead">For banks, health organisations, public services and machine-learning teams, I find the human problem underneath the brief — then shape the product, the service and the decisions around it.</p>
-    <div class="btn-row"><a class="btn" href="#work">Selected work ${ARROW}</a><a class="btn btn--ghost" href="/about/">About me</a></div>
+    <p class="lead">I’m a product designer and UX strategy consultant at Accenture Song, working across enterprise technology, human-centred AI and complex services. Alongside consulting, I build independent products that turn research and systems thinking into practice.</p>
+    <div class="btn-row"><a class="btn" href="#work">Selected work ${ARROW}</a><a class="btn btn--ghost" href="/resume/">Résumé ${icon('file-text')}</a></div>
   </div>
+  <ul class="hero-context" aria-label="Professional context"><li>${icon('briefcase-business')} Accenture Song · Product design consulting</li><li>${icon('layers')} Independent ventures</li><li>${icon('map-pin')} Dublin, Ireland</li></ul>
 </section>
 
 ${orgsBlock()}
 
 <section class="work-features" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <h2 id="work-title" class="section-title">Selected work</h2>
+    <div class="section-head"><div><h2 id="work-title" class="section-title">Selected work</h2></div><p>Four stories about the problem, my contribution, the decisions I made and the evidence of what changed.</p></div>
     <ol class="features">${FLAGSHIPS.map(feature).join('')}</ol>
     <p class="more-work">Also: ${SUPPORTING.slice(0, 4).map((x) => `<a href="/work/${x.slug}/">${esc(x.org)}</a>`).join(', ')} and more in <a href="/work/">all work</a>.</p>
   </div>
@@ -208,11 +209,11 @@ ${orgsBlock()}
   </div>
   <ol class="q-list">
     ${[
-      ['Designer', 'Human-centred products and services that make complicated things feel clear.'],
-      ['Strategist', 'Reframing the problem before solving it, and shaping where a product should go.'],
-      ['Researcher', 'Understanding people, the systems around them, and what is genuinely possible.'],
-      ['Creative technologist', 'Making ambitious ideas tangible — prototyping in code when a picture cannot answer the question.']
-    ].map(([h, p], k) => `<li${k === 0 ? ' class="is-primary"' : ''}><span class="num">${String(k + 1).padStart(2, '0')}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}
+      ['Designer', 'Human-centred products and services that make complicated things feel clear.', 'target'],
+      ['Strategist', 'Reframing the problem before solving it, and shaping where a product should go.', 'compass'],
+      ['Researcher', 'Understanding people, the systems around them, and what is genuinely possible.', 'search'],
+      ['Creative technologist', 'Making ambitious ideas tangible — prototyping in code when a picture cannot answer the question.', 'code']
+    ].map(([h, p, symbol], k) => `<li${k === 0 ? ' class="is-primary"' : ''}>${icon(symbol, 24, 'section-icon')}<h3>${h}</h3><p>${p}</p></li>`).join('')}
   </ol>
 </section>
 
@@ -230,9 +231,9 @@ ${orgsBlock()}
 <section class="beyond wrap" aria-labelledby="beyond-title">
   <h2 id="beyond-title" class="section-title">Beyond the brief</h2>
   <div class="beyond-grid">
-    <a href="/about/#mentoring"><span class="big">200+</span><span>designers mentored through ADPList, where I am a Top 1% global UX mentor.</span></a>
-    <a href="/writing/"><span class="big serif">Writing</span><span>Essays on systems, design and intelligent technology, and a book: <em>Designing Life’s Tapestry</em>.</span></a>
-    <a href="/ventures/"><span class="big serif">Ventures</span><span>X-hunt, Aura and the Reveta ecosystem — products I build myself.</span></a>
+    <a href="/about/#mentoring">${icon('users', 24, 'section-icon')}<span class="big">200+</span><span>designers mentored through ADPList, where I am a Top 1% global UX mentor.</span></a>
+    <a href="/writing/">${icon('book-open', 24, 'section-icon')}<span class="big serif">Writing</span><span>Essays on systems, design and intelligent technology, and a book: <em>Designing Life’s Tapestry</em>.</span></a>
+    <a href="/ventures/">${icon('layers', 24, 'section-icon')}<span class="big serif">Ventures</span><span>X-hunt, Aura, Venus and the wider Reveta ecosystem — independent products and research directions.</span></a>
   </div>
 </section>`
   });
@@ -301,7 +302,7 @@ function flagship(f, i) {
     <dl class="case-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}${f.link ? `<div><dt>Live</dt><dd>${extLink(f.link.href, f.link.label.replace('Visit ', ''))}</dd></div>` : ''}</dl>
   </section>
 
-  <section class="case-short" aria-label="In short">${f.tldr.map(([k, v]) => `<div><h2>${esc(k)}</h2><p>${esc(v)}</p></div>`).join('')}</section>
+  <section class="case-short" aria-label="In short">${f.tldr.map(([k, v], i) => `<div><h2 class="icon-label">${icon(['target', 'user-round', 'chart-no-axes-column'][i] || 'file-text', 20)}${esc(k)}</h2><p>${esc(v)}</p></div>`).join('')}</section>
 
   ${chapter(first)}
 
@@ -322,7 +323,7 @@ function flagship(f, i) {
   </section>
 
   <section class="section" aria-labelledby="out-${f.slug}">
-    <h2 id="out-${f.slug}" class="section-title">What happened</h2>
+    <h2 id="out-${f.slug}" class="section-title icon-label">${icon('chart-no-axes-column', 24)}What happened</h2>
     <ul class="results">${visibleOutcomes.map(([m, r, k]) => `<li><h3>${esc(m)}</h3><p>${esc(r)}</p><span class="qual">${QUAL[k]}</span></li>`).join('')}</ul>
   </section>
 
@@ -332,7 +333,7 @@ function flagship(f, i) {
   </section>
 
   <details class="disclosure validation">
-    <summary>Role, team and how this was validated</summary>
+    <summary><span class="icon-label">${icon('circle-check', 20)}Role, team and how this was validated</span></summary>
     <div>
       <div class="ownership">
         <div><h3>Owned</h3><ul>${f.ownership.owned.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
